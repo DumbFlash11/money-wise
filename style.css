@@ -1,0 +1,256 @@
+/* ===== 1. THEME COLOURS (change the look here) ===== */
+:root {
+  color-scheme: dark;
+  --bg: #080d0a;
+  --card: #101813;
+  --card-2: #16211a;
+  --border: #23352a;
+  --text: #e6f0e9;
+  --muted: #8fa699;
+  --accent: #22c55e;
+  --accent-2: #4ade80;
+  --green: #34d399;
+  --red: #ff6b6b;
+  --amber: #f5b94a;
+  --radius: 14px;
+}
+
+/* ===== 2. BASE ===== */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+header { max-width: 1100px; margin: 0 auto 16px; }
+header h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+header p { margin: 2px 0 0; color: var(--muted); }
+
+/* ===== 3. LAYOUT: one column on phones, two on laptops ===== */
+main { max-width: 1100px; margin: 0 auto; display: grid; gap: 16px; }
+.col { display: grid; gap: 16px; align-content: start; }
+
+@media (min-width: 900px) {
+  main { grid-template-columns: 1fr 1.25fr; align-items: start; }
+}
+
+section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  animation: slide-in 0.5s ease both;
+}
+.col > section:nth-child(2) { animation-delay: 0.08s; }
+.col > section:nth-child(3) { animation-delay: 0.16s; }
+
+h2 { margin: 0 0 12px; font-size: 1.1rem; }
+
+/* ===== 4. FORMS ===== */
+label { display: block; margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+
+.type-row { display: flex; gap: 16px; margin-top: 10px; }
+.type-row label {
+  display: flex; align-items: center; gap: 6px;
+  margin: 0; font-size: 0.95rem; color: var(--text); cursor: pointer;
+}
+
+input, select, button {
+  width: 100%;
+  margin: 4px 0 8px;
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  border-radius: 10px;
+}
+
+input, select {
+  background: var(--card-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input[type="radio"] { width: auto; margin: 0; accent-color: var(--accent); }
+
+input:focus, select:focus, button:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  color: #04140a;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(34, 197, 94, 0.35); }
+button:active { transform: translateY(0) scale(0.98); }
+
+button.secondary,
+.entry-card button {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-weight: 500;
+}
+button.secondary:hover,
+.entry-card button:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+
+.error { color: var(--red); min-height: 1.2em; margin: 4px 0 0; font-size: 0.9rem; }
+
+/* ===== 5. DASHBOARD ===== */
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+.stats p {
+  margin: 0; padding: 10px 12px;
+  background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
+  font-size: 0.8rem; color: var(--muted);
+}
+.stats span { display: block; font-size: 1.25rem; font-weight: 700; color: var(--text); }
+#total-in { color: var(--green); }
+#total-out { color: var(--red); }
+
+#progress-label { margin: 0 0 6px; font-size: 0.9rem; color: var(--muted); }
+.bar {
+  height: 12px;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--green));
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#badges { margin: 12px 0; color: var(--muted); font-size: 0.9rem; }
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  margin: 4px 6px 4px 0;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+.badge.earned {
+  background: rgba(62, 207, 142, 0.15);
+  color: var(--green);
+  border: 1px solid rgba(62, 207, 142, 0.4);
+}
+.badge.locked { background: var(--card-2); color: var(--muted); border: 1px dashed var(--border); }
+.badge.pop { animation: pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+canvas { max-width: 100%; margin-top: 8px; }
+
+.alert {
+  padding: 10px 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border-left: 4px solid var(--muted);
+  background: rgba(255, 255, 255, 0.05);
+  animation: fade-in 0.35s ease both;
+}
+.alert.good { border-left-color: var(--green); background: rgba(62, 207, 142, 0.1); }
+.alert.warn { border-left-color: var(--amber); background: rgba(245, 185, 74, 0.12); }
+
+/* ===== 6. HISTORY ===== */
+#filters { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+#filters select, #filters #filter-clear { grid-column: 1 / -1; margin: 0; }
+#filters label { margin: 0; }
+#filters .date-field { margin: 0; min-width: 0; }
+@media (min-width: 640px) {
+  #filters { grid-template-columns: auto 1fr auto 1fr; }
+}
+
+.entry-card {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--muted);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.entry-card:hover { transform: translateX(3px); }
+.entry-card.in { border-left-color: var(--green); }
+.entry-card.out { border-left-color: var(--red); }
+.entry-card.in .amount { color: var(--green); }
+.entry-card.out .amount { color: var(--red); }
+.entry-card .meta { color: var(--muted); font-size: 0.9rem; }
+.entry-card button { width: auto; margin: 8px 8px 0 0; padding: 6px 14px; font-size: 0.85rem; }
+.entry-card.new { animation: slide-in 0.5s ease both, flash 1.4s ease; }
+
+/* ===== 7. ANIMATIONS ===== */
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop {
+  0% { transform: scale(0.6); }
+  70% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+@keyframes flash {
+  from { box-shadow: 0 0 0 2px var(--accent); }
+  to { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* People who ask their system for less motion get none */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== DATE FIELDS (dd/mm/yyyy text box with a calendar icon inside) ===== */
+.date-field { position: relative; margin: 4px 0 8px; }
+.date-field input[type="text"] { width: 100%; margin: 0; padding-right: 46px; }
+.date-field .cal {
+  position: absolute; right: 6px; top: 0; bottom: 0;
+  width: 32px; height: 32px; margin: auto 0; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; border: none; border-radius: 8px;
+  color: var(--muted); box-shadow: none;
+}
+.date-field .cal:hover, .date-field .cal:active { transform: none; box-shadow: none; color: var(--text); background: var(--border); }
+.date-field input[type="date"] {
+  position: absolute; left: 0; top: 100%;
+  width: 1px; height: 1px; padding: 0; margin: 0; border: 0;
+  opacity: 0; pointer-events: none;
+}
+
+/* Marks a date box whose text is not a usable date */
+input.invalid { border-color: var(--red); }
+input.invalid:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.3); }
+
+/* Small note that explains an automatic date correction */
+.date-note {
+  position: absolute; left: 0; top: calc(100% + 4px); z-index: 5;
+  max-width: 100%; padding: 6px 10px;
+  font-size: 0.8rem; line-height: 1.3; color: var(--amber);
+  background: var(--card-2); border: 1px solid var(--amber); border-radius: 8px;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.date-note.show { opacity: 1; }

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoneyWise</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>MoneyWise</h1>
+    <p>Track your pocket money and reach your savings goal.</p>
+  </header>
+
+  <main>
+    <div class="col">
+      <section id="goal-section">
+        <h2>My Savings Goal</h2>
+        <form id="goal-form">
+          <label for="goal-target">Target amount (₹)</label>
+          <input type="number" id="goal-target" min="1" step="1">
+
+          <label for="goal-deadline">Target date</label>
+          <div class="date-field" data-min="today">
+            <input type="text" id="goal-deadline" inputmode="numeric" placeholder="dd/mm/yyyy" maxlength="10" autocomplete="off">
+            <button type="button" class="cal" aria-label="Pick a date"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+            <input type="date" tabindex="-1" aria-hidden="true">
+          </div>
+
+          <button type="submit">Save Goal</button>
+          <p id="goal-error" class="error"></p>
+        </form>
+      </section>
+
+      <section id="budget-section">
+        <h2>Monthly Budget</h2>
+        <form id="budget-form">
+          <label for="budget-amount">Spending limit for this month (₹)</label>
+          <input type="number" id="budget-amount" min="1" step="1">
+          <button type="submit">Save Budget</button>
+          <p id="budget-error" class="error"></p>
+        </form>
+      </section>
+
+      <section id="entry-section">
+        <h2 id="form-title">Add an Entry</h2>
+        <form id="entry-form">
+          <label for="entry-date">Date</label>
+          <div class="date-field" data-max="today">
+            <input type="text" id="entry-date" inputmode="numeric" placeholder="dd/mm/yyyy" maxlength="10" autocomplete="off">
+            <button type="button" class="cal" aria-label="Pick a date"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+            <input type="date" tabindex="-1" aria-hidden="true">
+          </div>
+
+          <div class="type-row">
+            <label><input type="radio" name="type" value="out" checked> Money out</label>
+            <label><input type="radio" name="type" value="in"> Money in</label>
+          </div>
+
+          <label for="entry-category">Category</label>
+          <select id="entry-category"></select>
+
+          <label for="entry-amount">Amount (₹)</label>
+          <input type="number" id="entry-amount" min="0" step="0.01">
+
+          <label for="entry-note">Note (optional)</label>
+          <input type="text" id="entry-note" maxlength="80">
+
+          <button type="submit" id="entry-submit">Add Entry</button>
+          <button type="button" id="entry-cancel" class="secondary" hidden>Cancel edit</button>
+          <p id="entry-error" class="error"></p>
+        </form>
+      </section>
+    </div>
+
+    <div class="col">
+      <section id="dashboard">
+        <h2>Dashboard</h2>
+        <div class="stats">
+          <p>Received <span id="total-in">₹0</span></p>
+          <p>Spent <span id="total-out">₹0</span></p>
+          <p>Balance <span id="balance">₹0</span></p>
+          <p>No-spend streak <span id="streak">-</span></p>
+        </div>
+
+        <p id="progress-label">No goal set yet</p>
+        <div class="bar" id="goal-bar" role="progressbar" aria-label="Goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="bar-fill" id="goal-progress"></div>
+        </div>
+
+        <div id="badges"></div>
+        <canvas id="category-chart"></canvas>
+        <div id="alerts"></div>
+      </section>
+
+      <section id="history-section">
+        <h2>History</h2>
+        <div id="filters">
+          <select id="filter-category"></select>
+          <label for="filter-from">From</label>
+          <div class="date-field" data-max="today">
+            <input type="text" id="filter-from" inputmode="numeric" placeholder="dd/mm/yyyy" maxlength="10" autocomplete="off">
+            <button type="button" class="cal" aria-label="Pick a date"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+            <input type="date" tabindex="-1" aria-hidden="true">
+          </div>
+          <label for="filter-to">To</label>
+          <div class="date-field" data-max="today">
+            <input type="text" id="filter-to" inputmode="numeric" placeholder="dd/mm/yyyy" maxlength="10" autocomplete="off">
+            <button type="button" class="cal" aria-label="Pick a date"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+            <input type="date" tabindex="-1" aria-hidden="true">
+          </div>
+          <button type="button" id="filter-clear" class="secondary">Clear filters</button>
+        </div>
+        <div id="history-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
