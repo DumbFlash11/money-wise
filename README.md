@@ -3,7 +3,7 @@ got a problem tracking your pocket money or other income? well its a simple pers
 
 **Try The Site Here** - https://dumbflash11.github.io/money-wise/ 
 
-**Demo-Video** - [not uploaded yet]
+**Demo-Video** - https://youtu.be/i1pZyk2kXRg
 >[!NOTE]
 >I used Claude (sonnet 5.5) to make the site and chart.js library for the chart. majority of the code is vibe coded. I'm mentioning it alot as sometime people overlook some details
 
