@@ -1,4 +1,4 @@
-# money-wise
+# Money-Wise
 got a problem tracking your pocket money or other income? well its a simple personal finance tracker that helps understand where money goes and plan how much to save. (majority of the code is **vibe-coded** btw and i built it for the Ignite AI Buildathon and this is my first repo.)
 
 **Try The Site Here** - https://dumbflash11.github.io/money-wise/ 
